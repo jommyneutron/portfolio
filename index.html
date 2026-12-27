@@ -1,105 +1,125 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tommy Vo's Georgia Tech engineering portfolio. Case studies in autonomous robotics, embedded systems, and experimental aircraft.">
-<meta name="theme-color" content="#f3f2eb">
-<title>Tommy Vo | Engineering Portfolio</title>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="header wrap">
-  <a class="brand" href="#top">Tommy Vo<span>Engineering portfolio</span></a>
-  <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-</header>
-<main id="content">
-  <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span> Mechanical Engineering · Georgia Tech</p>
-      <h1 id="hero-title">Robotics &amp;<br>embedded systems<span>.</span></h1>
-      <p class="intro">I’m Tommy Vo. I build and test autonomous systems, with a focus on embedded control, computer vision, and integrating hardware with software.</p>
-      <a class="button" href="#projects">Explore projects</a>
-    </div>
-    <figure class="hero-figure">
-      <img src="assets/arcs.webp" alt="ARCS robot with two ducted fans on a concrete wall test rig" width="484" height="332" fetchpriority="high">
-      <figcaption><span>ARCS prototype</span><span>Vertical wall testing</span></figcaption>
-    </figure>
-  </section>
-
-  <section class="project-section wrap" id="projects" aria-labelledby="projects-title">
-    <div class="section-line"><h2 id="projects-title">Selected projects</h2><span>Georgia Tech · Engineering case studies</span></div>
-    <div class="project-grid">
-      <a class="project-card" href="#competition">
-        <div class="thumbnail cad"><img src="assets/competition-card.webp" alt="" width="1058" height="630"></div>
-        <div class="card-text"><p class="eyebrow">ME 2110 · Embedded controls</p><h3>Autonomous Competition Robot</h3><p>Teensy control, pneumatic actuation, and a motorized telescoping pole.</p><span class="card-action">View case study</span></div>
-      </a>
-      <a class="project-card" href="#arcs">
-        <div class="thumbnail"><img src="assets/arcs.webp" alt="" width="484" height="332"></div>
-        <div class="card-text"><p class="eyebrow">ARCS · Robotics</p><h3>Autonomous Wall-Climbing Robot</h3><p>Power distribution, fan-assisted wall adhesion, and YOLO crack detection.</p><span class="card-action">View case study</span></div>
-      </a>
-      <a class="project-card" href="#eras">
-        <div class="thumbnail"><img src="assets/eras.webp" alt="" width="1206" height="540"></div>
-        <div class="card-text"><p class="eyebrow">ERAS · Avionics</p><h3>Ionic Wind Aircraft</h3><p>Controlled launch testing, embedded avionics, and OpenCV flight tracking.</p><span class="card-action">View case study</span></div>
-      </a>
-    </div>
-  </section>
-
-  <div class="case-studies">
-    <article class="case wrap" id="competition" aria-labelledby="competition-title">
-      <div class="case-heading"><div><p class="eyebrow">Georgia Tech ME 2110 · Team project</p><h2 id="competition-title">Autonomous Competition Robot</h2></div><div class="result"><strong>19th</strong><span>out of about 80 teams</span></div></div>
-      <div class="case-layout">
-        <div class="case-copy">
-          <h3>Challenge</h3><p>Build an autonomous robot that could complete several themed tasks within a strict size, cost, and time budget. The robot had to coordinate multiple mechanisms and handle unexpected sensor signals.</p>
-          <h3>My contribution</h3><p>I wrote the Teensy’s C++ state machine to coordinate motors, pneumatic actuators, solenoids, and limit switches. I designed and assembled a cascading telescoping pole with a motor-driven winch, using SolidWorks and Onshape. I also troubleshot power distribution, MOSFET driver rails, and electrical noise.</p>
-          <h3>Design and testing</h3><p>I added limit-switch debouncing and logic to handle out-of-sequence inputs. Tests showed that several actions needed to run in a fixed order after one trigger, so I used <code>millis()</code> to time those actions within the state machine. I chose a cascading pole to shorten extension time and simplify the string path.</p>
-          <h3>Outcome</h3><p>We tested against our specification sheet across three sprints. The build cost $26.37, and the robot averaged about 34 seconds of task time before placing 19th in the final competition.</p>
-        </div>
-        <aside class="evidence" aria-label="Competition robot visuals">
-          <figure><img src="assets/competition-card.webp" alt="Annotated CAD assembly showing the robot’s air tank, drawbridges, winch, and telescoping pole" width="1058" height="630" loading="lazy"><figcaption>Competition robot CAD assembly</figcaption></figure>
-          <details><summary>View design evidence</summary><div class="evidence-links"><a href="assets/quality-matrix.webp">House of Quality matrix</a><a href="competition-evidence.html">Specifications and concept selection</a></div></details>
-        </aside>
-      </div>
-    </article>
-
-    <article class="case wrap" id="arcs" aria-labelledby="arcs-title">
-      <div class="case-heading"><div><p class="eyebrow">ARCS · Project manager and electrical team lead</p><h2 id="arcs-title">Autonomous Wall-Climbing Robot</h2></div><div class="result"><strong>5 of 7</strong><span>major cracks detected and reached</span></div></div>
-      <div class="case-layout">
-        <div class="case-copy">
-          <h3>Challenge</h3><p>In three weeks, build a robot that could adhere to a vertical concrete wall, locate cracks, navigate to them, and fill them. Two electric ducted fans provided adhesion, making fan power and battery mass central to the design.</p>
-          <h3>My contribution</h3><p>I led the electrical team and coordinated subteams through Jira. I designed KiCad power distribution schematics with buck converters, built a current budget for nominal and peak loads, and helped tune the motor PID controllers and integrate ESP32 wireless communication. The robot used Raspberry Pi and YOLO segmentation for crack detection.</p>
-          <h3>Design and testing</h3><p>I compared LiPo configurations by mass, voltage, capacity, discharge rating, and estimated runtime. We selected 4S 1500 mAh and 6S 1300 mAh packs. Their labeled 120C ratings implied theoretical discharge currents of 180 A and 156 A. We tested the robot on a vertical concrete rig with physical and software emergency stops.</p>
-          <h3>Outcome</h3><p>The robot detected and navigated to five of seven major cracks. The filling mechanism worked under manual control. Calibration between navigation and the repair mechanism limited fully autonomous filling.</p>
-        </div>
-        <aside class="evidence" aria-label="Wall-climbing robot visuals">
-          <figure><a href="assets/arcs-test.webp"><img class="portrait" src="assets/arcs-test.webp" alt="Team members supervising the robot on a freestanding vertical concrete test rig" width="472" height="839" loading="lazy"></a><figcaption>Vertical concrete test rig</figcaption></figure>
-          <details><summary>View electrical budgets</summary><div class="evidence-links"><a href="assets/arcs-mass.webp">Mass budget sample</a><a href="assets/arcs-current.webp">Current allocation table</a></div></details>
-        </aside>
-      </div>
-    </article>
-
-    <article class="case wrap" id="eras" aria-labelledby="eras-title">
-      <div class="case-heading"><div><p class="eyebrow">ERAS · Test hardware, avionics, and telemetry</p><h2 id="eras-title">Ionic Wind Aircraft</h2></div><div class="result"><strong>3 weeks</strong><span>15-student development team</span></div></div>
-      <div class="case-layout">
-        <div class="case-copy">
-          <h3>Challenge</h3><p>Develop a solid-state aircraft powered by ionic wind. The propulsion system’s low thrust imposed a strict mass budget as we worked to integrate thrust vector control and high-voltage electronics.</p>
-          <h3>My contribution</h3><p>I designed an adjustable launch test stand in Onshape to give the aircraft a controlled initial velocity. I integrated Raspberry Pi and Arduino avionics, used accelerometer and gyroscope data to support thrust vector control, and helped distribute power to the avionics and propulsion electronics. I also built a Python and OpenCV pipeline that tracked an onboard LED to measure position and displacement over time.</p>
-          <h3>Design and testing</h3><p>We used Arduino Uno boards to simplify integration on a three-week schedule and added a relay-based emergency shutoff for the high-voltage propulsion system. As components were added near the front, the aircraft’s center of gravity shifted forward.</p>
-          <h3>Outcome</h3><p>The tests validated the launch stand and optical tracking. The aircraft pitched nose-down and did not sustain flight. The flight data pointed to redistributing mass and refining thrust vector control for the next iteration.</p>
-        </div>
-        <aside class="evidence" aria-label="Ionic wind aircraft visuals">
-          <figure><a href="assets/eras-launch.webp"><img src="assets/eras-launch.webp" alt="Elastic-powered launch stand used to give the aircraft a controlled initial speed" width="524" height="202" loading="lazy"></a><figcaption>Adjustable launch test stand</figcaption></figure>
-          <figure><a href="assets/eras-telemetry.webp"><img src="assets/eras-telemetry.webp" alt="Plot of the onboard LED’s vertical position over time during a powered trial" width="438" height="271" loading="lazy"></a><figcaption>OpenCV flight telemetry</figcaption></figure>
-          <details><summary>View aircraft design evidence</summary><div class="evidence-links"><a href="assets/eras-mass.webp">Aircraft mass budget</a><a href="assets/eras-airfoil.webp">Airfoil comparison</a><a href="assets/eras-tvc.webp">Thrust vector control assembly</a><a href="assets/eras-thrust.webp">Ionic wind test apparatus</a></div></details>
-        </aside>
-      </div>
-    </article>
-  </div>
-</main>
-<footer id="contact">
-  <div class="wrap footer-inner"><div><p class="eyebrow">Contact</p><h2>Tommy Vo</h2><p>Mechanical Engineering · Georgia Institute of Technology</p></div><a class="button" href="mailto:1tommyvo@gmail.com">Email me</a></div>
-</footer>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Selected work in robotics, mechatronics, and hardware testing."><title>Tommy Vo | Robotics &amp; Mechatronics</title><script src="motion.js" defer></script><link rel="stylesheet" href="style.css"><link rel="icon" href="media/mark.svg" type="image/svg+xml"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header class="wrap nav"><a class="wordmark" href="index.html" aria-label="Tommy Vo, home"><span class="mark" aria-hidden="true">TV</span>Tommy Vo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="mailto:1tommyvo@gmail.com">Contact</a></nav></header><main id="main"><section class="hero wrap" aria-labelledby="name"><div><p class="eyebrow line">Robotics &amp; mechatronics</p><h1 id="name">Tommy Vo</h1><p class="lede">I build and test robots, from the mechanism to the controls.</p><p class="quiet">Mechanical Engineering at Georgia Tech · Atlanta, GA</p><div class="actions"><a class="button" href="#projects">View projects</a><a class="plain" href="media/Tommy_Vo_Selected_Robotics_Projects.pdf" download>Portfolio PDF</a></div></div><figure class="hero-figure"><a class="hero-sketch" href="projects/so101.html" aria-label="Read about the SO-101 follower arm"><svg class="sketch" data-scroll-sketch viewBox="0 35 600 315" aria-hidden="true" focusable="false">
+ <defs><pattern id="grid-hero" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" class="gridline"/></pattern></defs>
+ <g class="draft-grid"><path d="M31 49h538v285H31z" fill="url(#grid-hero)"/></g>
+ <path class="guide" d="M300 49v285M31 191.5h538"/><circle class="guide" cx="300" cy="192" r="122"/>
+ <path class="corners" d="M31 65V49h16m506 0h16v16M31 318v16h16m506 0h16v-16"/>
+ <g class="draft-subject">
+<path class="guide" d="M67 310h463M150 96v211m252-188v153"/>
+<g class="hardware">
+<!-- Ribbed base, turntable, upright and exposed servo bodies -->
+<path class="body" d="M103 286l25-20 102-2 21 15 1 26-30 11-111-4-9-12zM116 257l24-22 86-2 23 15-2 31-27 9-103-5zM119 213l20-16 84 2 20 18-2 36-23 10-98-3-8-15zM221 185l27-19 32 11 2 73-11 20-30 18-20-8 16-24 1-48z"/>
+<path class="fine" d="M114 293l103 5 32-12m-30 12v16m-97-95 94 4 23-9m-25 8v36m33-61 31-16m-27 24v47m-119 29 78 4m-63-13 76 4m-65-12 63 5m-55 18 76 4"/>
+<path class="body" d="M85 174l26-16 145-35 17 10-2 29-15 13-161 34q-12-3-13-13zM75 132l127-38 25 8 9 27-18 13-124 38q-24 9-28-14l-1-18zM195 99l44-15 17 9 4 34-14 15-35 6-16-13z"/>
+<path class="fine" d="m93 164 103-31m-92 58 133-33m-137 41 151-33m-39-65 28-10 11 7m-44 33 36-7"/>
+<path class="body" d="M246 97l36-12 43 18 41 23 20 15-22 27-22 7-74-37-21-9zM350 165l22-31 30-12 19 13-2 30-18 16-12 21-28 12-31-20z"/>
+<path class="fine" d="m267 103 33 4 49 29m-87 0 76 31m52-16 13-14m-57 56 32 18"/>
+<path class="body" d="M389 144l15-26 26-8 21 9 42 9 29 10 7 9-28 5-61 3-25 9-21-4zM364 193l25-16 36 36 37 28 19 8 7 10-13 2-52-13-37-17-34-18z"/>
+<path class="fine" d="m432 134 67 5 16 5m-135 51 37 33 55 23"/>
+<g class="core"><circle cx="252" cy="149" r="13"/><circle cx="250" cy="150" r="5"/><circle cx="262" cy="102" r="11"/><circle cx="383" cy="148" r="11"/><circle cx="417" cy="131" r="5"/><circle cx="432" cy="134" r="4"/><circle cx="80" cy="150" r="4"/><circle cx="84" cy="166" r="3"/><circle cx="376" cy="205" r="4"/></g>
+<path class="trace" data-trace pathLength="1" d="M110 208q-25 19-12 44m245-114q21 7 25 2c-39-19-28-72-18-66q14 1 12 33t24 24"/>
+</g>
+<path class="call" d="M254 98l36-22h39m108 45 43-35h48M123 290l-23-20H52"/><text x="293" y="71">ELBOW</text><text x="475" y="81">GRIPPER</text><text x="49" y="264">BASE</text>
+</g>
+ <text class="stamp" x="45" y="69">SO-101 / FOLLOWER</text><text class="stamp" x="550" y="322" text-anchor="end">GRIPPER OPEN</text>
+ </svg></a><figcaption><span>Current build</span><a href="projects/so101.html">SO-101 follower arm</a><span class="fig-note">Study from the LeRobot reference</span></figcaption></figure></section>
+<section class="wrap projects" id="projects" aria-labelledby="work"><div class="section-title" data-scroll-reveal><div><p class="eyebrow">Portfolio</p><h2 id="work">Selected projects</h2></div><p>Mechanical design, controls, and what the hardware did in testing.</p></div><article class="featured-project" id="arcs" data-scroll-reveal aria-labelledby="arcs-title">
+ <div class="featured-copy"><p class="eyebrow">Featured project · Governor’s Honors Program</p>
+ <h3 id="arcs-title">Can a robot find cracks on a concrete wall?</h3>
+ <p>I led electrical integration and managed student subteams building a wall-climbing inspection robot. When the wheels slipped, we changed the drivetrain, and I tested the minimum fan setting that would hold the robot on the wall.</p>
+ <dl class="featured-evidence"><div><dt>5 of 7</dt><dd>Major cracks detected and reached</dd></div><div><dt>90°</dt><dd>Concrete wall test</dd></div></dl>
+ <ul class="toolkit" aria-label="Project skills"><li>Power distribution</li><li>Motor control</li><li>Hardware testing</li></ul><a class="button" href="projects/arcs.html">Explore the ARCS project</a></div>
+ <a class="featured-art" href="projects/arcs.html" tabindex="-1" aria-hidden="true"><svg class="sketch" data-scroll-sketch viewBox="0 35 600 315" aria-hidden="true" focusable="false">
+ <defs><pattern id="grid-arcs" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" class="gridline"/></pattern></defs>
+ <g class="draft-grid"><path d="M31 49h538v285H31z" fill="url(#grid-arcs)"/></g>
+ <path class="guide" d="M300 49v285M31 191.5h538"/><circle class="guide" cx="300" cy="192" r="122"/>
+ <path class="corners" d="M31 65V49h16m506 0h16v16M31 318v16h16m506 0h16v-16"/>
+ <g class="draft-subject">
+<path class="guide" d="M92 317V116l410-41v238M81 288l415-60M493 79l25 16v223"/>
+<g class="hardware">
+<path class="body" d="M124 181l32-28 35-8 20 5 180-32 31-24 28 3 23 31-5 31 12 70-10 21-294 68-36-24z"/>
+<path class="fine" d="M162 163l25 126 253-58 11-109m-292 38 259-53 29 5m-287 161 16 21 279-65m-16-118 9 53m-272 120 6 18m265-102 14 33"/>
+<path class="body" d="M129 212l24-8 15 45-7 35-25 7-17-36zM446 127l19-3 19 13 2 34-20 6-13-17zM262 143l18-5 5 34-17 8zM166 158l10-18 17 2 5 15-18 10z"/>
+<g class="core"><ellipse cx="247" cy="232" rx="52" ry="47"/><ellipse cx="392" cy="199" rx="48" ry="45"/></g>
+<g class="fine"><ellipse cx="247" cy="232" rx="43" ry="38"/><ellipse cx="392" cy="199" rx="39" ry="36"/><circle cx="247" cy="232" r="11"/><circle cx="392" cy="199" r="10"/><path d="M252 222q18-28 29-13m-45 21q-32-15-27 5m39 8q9 27 23 17m-23-39q-14-23-27-17m180-14q17-26 26-13m-43 19q-28-12-25 6m33 5q9 26 21 16m-28-34q-14-19-24-14"/></g>
+<path class="body" d="m289 190 33-8 24 18-1 39-41 14-23-27zM315 257l36-9 5 21-40 9z"/>
+<path class="trace" data-trace pathLength="1" d="M141 218q8-70 70-53t72 14q34 34 59 2t62-52q15-17 40-7c27-46 73-20 63 7-6 25-28 22-47 12M162 240q17-45 44-52m90 30q40 19 26 46"/>
+</g>
+<path class="call" d="m246 182-11-51h-61m225 22 45-73h58"/><text x="115" y="126">FAN 1</text><text x="464" y="74">FAN 2</text>
+</g>
+ <text class="stamp" x="45" y="69">ARCS / WALL RIG</text><text class="stamp" x="550" y="322" text-anchor="end">TWIN DUCTED FANS</text>
+ </svg></a></article><h3 class="work-subhead">More projects</h3><div class="tiles more-work"><article class="tile" id="so101" data-scroll-reveal><a class="tile-art" href="projects/so101.html" tabindex="-1" aria-hidden="true"><svg class="sketch" data-scroll-sketch viewBox="0 35 600 315" aria-hidden="true" focusable="false">
+ <defs><pattern id="grid-so101" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" class="gridline"/></pattern></defs>
+ <g class="draft-grid"><path d="M31 49h538v285H31z" fill="url(#grid-so101)"/></g>
+ <path class="guide" d="M300 49v285M31 191.5h538"/><circle class="guide" cx="300" cy="192" r="122"/>
+ <path class="corners" d="M31 65V49h16m506 0h16v16M31 318v16h16m506 0h16v-16"/>
+ <g class="draft-subject">
+<path class="guide" d="M67 310h463M150 96v211m252-188v153"/>
+<g class="hardware">
+<!-- Ribbed base, turntable, upright and exposed servo bodies -->
+<path class="body" d="M103 286l25-20 102-2 21 15 1 26-30 11-111-4-9-12zM116 257l24-22 86-2 23 15-2 31-27 9-103-5zM119 213l20-16 84 2 20 18-2 36-23 10-98-3-8-15zM221 185l27-19 32 11 2 73-11 20-30 18-20-8 16-24 1-48z"/>
+<path class="fine" d="M114 293l103 5 32-12m-30 12v16m-97-95 94 4 23-9m-25 8v36m33-61 31-16m-27 24v47m-119 29 78 4m-63-13 76 4m-65-12 63 5m-55 18 76 4"/>
+<path class="body" d="M85 174l26-16 145-35 17 10-2 29-15 13-161 34q-12-3-13-13zM75 132l127-38 25 8 9 27-18 13-124 38q-24 9-28-14l-1-18zM195 99l44-15 17 9 4 34-14 15-35 6-16-13z"/>
+<path class="fine" d="m93 164 103-31m-92 58 133-33m-137 41 151-33m-39-65 28-10 11 7m-44 33 36-7"/>
+<path class="body" d="M246 97l36-12 43 18 41 23 20 15-22 27-22 7-74-37-21-9zM350 165l22-31 30-12 19 13-2 30-18 16-12 21-28 12-31-20z"/>
+<path class="fine" d="m267 103 33 4 49 29m-87 0 76 31m52-16 13-14m-57 56 32 18"/>
+<path class="body" d="M389 144l15-26 26-8 21 9 42 9 29 10 7 9-28 5-61 3-25 9-21-4zM364 193l25-16 36 36 37 28 19 8 7 10-13 2-52-13-37-17-34-18z"/>
+<path class="fine" d="m432 134 67 5 16 5m-135 51 37 33 55 23"/>
+<g class="core"><circle cx="252" cy="149" r="13"/><circle cx="250" cy="150" r="5"/><circle cx="262" cy="102" r="11"/><circle cx="383" cy="148" r="11"/><circle cx="417" cy="131" r="5"/><circle cx="432" cy="134" r="4"/><circle cx="80" cy="150" r="4"/><circle cx="84" cy="166" r="3"/><circle cx="376" cy="205" r="4"/></g>
+<path class="trace" data-trace pathLength="1" d="M110 208q-25 19-12 44m245-114q21 7 25 2c-39-19-28-72-18-66q14 1 12 33t24 24"/>
+</g>
+<path class="call" d="M254 98l36-22h39m108 45 43-35h48M123 290l-23-20H52"/><text x="293" y="71">ELBOW</text><text x="475" y="81">GRIPPER</text><text x="49" y="264">BASE</text>
+</g>
+ <text class="stamp" x="45" y="69">SO-101 / FOLLOWER</text><text class="stamp" x="550" y="322" text-anchor="end">GRIPPER OPEN</text>
+ </svg></a><div class="tile-copy"><p class="eyebrow">Independent build · In progress</p><h3><a href="projects/so101.html">SO-101: teaching an arm to pick</a></h3><p>I printed and assembled an open-source follower arm, calibrated the joints, and wrote Python scripts to log motion and replay taught poses.</p><p class="tile-result">One scripted pickup and lift demonstrated.</p><ul class="toolkit" aria-label="Project skills"><li>Python</li><li>LeRobot</li><li>3D printing</li></ul></div></article><article class="tile" id="competition" data-scroll-reveal><a class="tile-art" href="projects/competition.html" tabindex="-1" aria-hidden="true"><svg class="sketch" data-scroll-sketch viewBox="0 35 600 315" aria-hidden="true" focusable="false">
+ <defs><pattern id="grid-competition" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" class="gridline"/></pattern></defs>
+ <g class="draft-grid"><path d="M31 49h538v285H31z" fill="url(#grid-competition)"/></g>
+ <path class="guide" d="M300 49v285M31 191.5h538"/><circle class="guide" cx="300" cy="192" r="122"/>
+ <path class="corners" d="M31 65V49h16m506 0h16v16M31 318v16h16m506 0h16v-16"/>
+ <g class="draft-subject">
+<path class="guide" d="M65 315h473m-430-41 344-72m-245-74h229"/>
+<g class="hardware">
+<!-- Wheel planes, then the chassis and the mechanisms in the actual stowed pose. -->
+<g class="core"><ellipse cx="375" cy="297" rx="17" ry="27" transform="rotate(19 375 297)"/><ellipse cx="214" cy="290" rx="16" ry="25" transform="rotate(15 214 290)"/><ellipse cx="466" cy="235" rx="22" ry="29" transform="rotate(13 466 235)"/></g>
+<path class="fine" d="m367 281 14 32m-22-11 29-8m-182-17 15 28m-22-11 29-7m227-72 19 37m-27-14 35-8"/>
+<path class="body" d="m161 242 207-76 113 56-192 77-130-44zm-2 13 130 44 192-77-3 16-188 79-131-47zm130 44 1 18"/>
+<path class="fine" d="m182 244 109 38 162-62-86-44-186 68m25 11 161-60m-133 69 166-61m-139 68 166-60"/>
+<path class="body" d="M272 212l-12-90 17-26 33-10 36 12-11 99-24 13-12-101-12 9 8 84zm40-3 7-106 54-29 28 10-13 19-42 14-6 91zm40-9-11-80 17-12 20 5 20 83-20 13z"/>
+<path class="body" d="M364 108q-12-18 0-28l35-6 19 10 13 119-21 16-17-113-29 9z"/>
+<path class="fine" d="m392 105 21-15 16 115m-111-96 25-11m-54 18-14-1m53-19 42-19"/>
+<path class="body" d="M361 120q0-10 12-12t13 9l9 76q-1 13-12 16t-13-10zM332 195l43-14 18 5 6 28-20 18-41-11z"/>
+<path class="fine" d="M365 135q10 3 24-4m-20 34q11 1 23-4m-19 29q10 3 20-5m-54 24 25-8"/>
+<circle class="core" cx="384" cy="205" r="14"/>
+<path class="body" d="m233 203 17-34 23-30 31 11 6 14-22-2-18 24-15 45-23 6zm-46 35 1-29 14-18 13 1 6 16-3 27-11 7zm74 11-4-31 14-9 9 6v31l44 15 2 12-16 5-49-17z"/>
+<path class="body" d="m155 265 18-14 56 23 15 13-5 12-28-13-35-13-28 3-12-5zm186 52 97-42 21-25 9 5-22 22-99 48z"/>
+<path class="fine" d="m241 193 37 13m-74 0 14 5m133 83 81-33m-67 31 10-4m16-7 11-4m13-6 10-4"/>
+<path class="trace" data-trace pathLength="1" d="M200 221l59 12 61-51 61 23 17 16-57 82"/>
+</g>
+<path class="call" d="m423 111 50-24h61m-137 118 62-28h71M201 209l-36-54H91m282 152 48-13h101"/>
+<text x="457" y="80">DRAWBRIDGES</text><text x="471" y="171">WINCH</text><text x="80" y="149">SWITCH TOWER</text><text x="442" y="288">POLE RAIL</text>
+</g>
+ <text class="stamp" x="45" y="69">ME 2110 / CAD STUDY</text><text class="stamp" x="550" y="322" text-anchor="end">TRIP-JAW RAIDER</text>
+ </svg></a><div class="tile-copy"><p class="eyebrow">Georgia Tech ME 2110 · Team project</p><h3><a href="projects/competition.html">Trip-Jaw Raider</a></h3><p>I designed a winch-driven telescoping pole and wrote the Teensy C++ state machine that coordinated sensors, motors, and pneumatics.</p><p class="tile-result">19th out of about 80 teams; $26.37 build.</p><ul class="toolkit" aria-label="Project skills"><li>Teensy</li><li>C++</li><li>Mechanism design</li></ul></div></article><article class="tile" id="eras" data-scroll-reveal><a class="tile-art" href="projects/eras.html" tabindex="-1" aria-hidden="true"><svg class="sketch" data-scroll-sketch viewBox="0 35 600 315" aria-hidden="true" focusable="false">
+ <defs><pattern id="grid-eras" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" class="gridline"/></pattern></defs>
+ <g class="draft-grid"><path d="M31 49h538v285H31z" fill="url(#grid-eras)"/></g>
+ <path class="guide" d="M300 49v285M31 191.5h538"/><circle class="guide" cx="300" cy="192" r="122"/>
+ <path class="corners" d="M31 65V49h16m506 0h16v16M31 318v16h16m506 0h16v-16"/>
+ <g class="draft-subject">
+<path class="guide" d="M64 307h479m-443-51 418-101m-398 135 322-89"/>
+<g class="hardware">
+<!-- Film-covered wing and visible ribs, based on the bench photograph. -->
+<path class="body" d="M70 171l365-72 75-6 30 8 4 13-29 13-103 13-323 74-17-13z"/>
+<path d="m74 190 349-74 116-11-23 12-106 15-319 73z" fill="var(--wash)" fill-opacity=".64" stroke="var(--drawing)" stroke-width="1"/>
+<path class="fine" d="m88 177 18 29m24-36 20 28m24-37 20 28m26-37 20 27m24-35 22 26m23-36 22 25m24-34 23 25m23-35 24 24m21-32 24 19m16-22 21 15m-214 40 13 16m-202 38 322-74 96-10"/>
+<!-- Open support frame and the long, thin spans under the wing. -->
+<path class="body" d="M104 208l9-2 14 63-11 3zm23-4 6-1 14 54-7 4zm136-31 8-2 10 63-10 3zm20-5 7-2 9 63-7 3zm129-27 8-2 9 55-8 2zm91-11 8-1-1 44-8 2z"/>
+<path class="fine" d="m121 269 382-97m-378 88 378-96m-381 84 380-92m-379 75 379-84m-377 125 296-75 85-22"/>
+<path class="body" d="m300 224 37-18 102-12 42 17 42 34 5 15-23 13-29-19-75-16-80 5z"/>
+<path class="core" d="m378 220 35-14 46 5 29 18-32 10-54-5z"/>
+<path class="fine" d="m337 229 53-8m21 14 79 20m-55-28 39 7m-37-19 16 6m34 13 22 16"/>
+<path class="trace" data-trace pathLength="1" d="m120 253 385-96m-389 107 385-96m-193 68q17-30 44-22t47 9q17-17 44-6t25 20"/>
+</g>
+<path class="call" d="m222 169-28-67h-73m47 146-35 45H75m373-72 24-27h58"/>
+<text x="117" y="96">FILM-COVERED WING</text><text x="74" y="307">OPEN FRAME</text><text x="481" y="188">AVIONICS</text>
+</g>
+ <text class="stamp" x="45" y="69">ERAS / PROTOTYPE STUDY</text><text class="stamp" x="550" y="322" text-anchor="end">IONIC-WIND AIRCRAFT</text>
+ </svg></a><div class="tile-copy"><p class="eyebrow">Avionics · Test hardware</p><h3><a href="projects/eras.html">ERAS: testing an ionic-wind aircraft</a></h3><p>I designed an adjustable launch stand and used OpenCV to track an onboard LED during powered trials.</p><p class="tile-result">Launch stand and tracking worked; sustained flight did not.</p><ul class="toolkit" aria-label="Project skills"><li>OpenCV</li><li>Avionics</li><li>Test fixtures</li></ul></div></article></div></section><section class="wrap about" id="about" aria-labelledby="about-title"><div data-scroll-reveal><p class="eyebrow">About</p><h2 id="about-title">How I work</h2></div><div data-scroll-reveal><p>I’m a mechanical engineering student at Georgia Tech. I like taking a project from CAD to a working prototype, then measuring what the hardware actually does.</p><dl><div><dt>Mechanical</dt><dd>SolidWorks, Onshape, 3D printing</dd></div><div><dt>Electrical</dt><dd>KiCad, power budgeting, embedded integration</dd></div><div><dt>Controls &amp; test</dt><dd>Python, C++, Teensy, MATLAB, OpenCV</dd></div></dl></div></section></main><footer id="contact" class="wrap footer"><div><p class="eyebrow">Get in touch</p><p class="signature">Tommy Vo</p></div><nav aria-label="Contact links"><a href="mailto:1tommyvo@gmail.com">Email</a><a href="https://github.com/jommyneutron">GitHub</a><a href="#top">Back to top</a></nav></footer></body></html>

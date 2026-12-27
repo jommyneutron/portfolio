@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e8dcc3" opacity=".11"/></pattern>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v6" stroke="#bfae90" opacity=".25"/></pattern>
+ <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#666050"/><stop offset=".35" stop-color="#3e3a30"/><stop offset="1" stop-color="#262520"/></linearGradient>
+ <linearGradient id="cube" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f4b291"/><stop offset="1" stop-color="#a8593e"/></linearGradient>
+</defs>
+<path d="M37 37h526v416H37z" fill="url(#grid)"/>
+<g fill="none" stroke="#a99c83" opacity=".42"><circle cx="303" cy="244" r="187" stroke-dasharray="2 6"/><path d="M303 45v398M62 244h476" stroke-dasharray="2 6"/><path d="M29 55V36h20m502 0h20v19M29 432v20h20m502 0h20v-20"/></g>
+<g fill="#c3b69f" font-family="monospace" font-size="12" letter-spacing="2"><text x="50" y="66">SO-101 / STUDY</text><text x="444" y="433">SIDE VIEW</text></g>
+<path d="M76 396h445" stroke="#9d8e73" opacity=".5"/><path d="M109 397h158l-19 22H86z" fill="url(#hatch)" opacity=".64"/>
+<path d="M136 376h96l29 12v9H106v-9Z" fill="#373329" stroke="#c7b898" stroke-width="2"/><path d="M144 377v-28c0-11 10-16 39-16s40 5 40 16v28" fill="url(#metal)" stroke="#c7b898" stroke-width="2"/><ellipse cx="183" cy="348" rx="39" ry="13" fill="#4b4437" stroke="#c7b898"/><path d="M126 389h114" stroke="#8b7d60"/>
+<g fill="url(#metal)" stroke="#d5c5a6" stroke-width="2.2" stroke-linejoin="round">
+ <path d="m174 333 32 13 65-144c7-17-19-29-28-11Z"/>
+ <path d="m189 323 14 5 59-130-12-4Z" fill="url(#hatch)" stroke="#8d8068"/>
+ <path d="m254 164 130-25c18-3 24 27 7 31l-131 31Z"/>
+ <path d="m268 173 111-23 2 12-112 25Z" fill="url(#hatch)" stroke="#8d8068"/>
+ <path d="m387 137 37 16 17 45-24 12-21-37-20-7Z"/>
+ <path d="m419 207 23-11 16 11 1 29-18 8-20-16Z"/>
+ <path d="m436 234-4 27 12 14 8-5-9-14 5-17m8-5 15 16 1 19-9 3-3-17-13-12" fill="#4a4334"/>
+</g>
+<g fill="#27251e" stroke="#e9a17c" stroke-width="2.1"><circle cx="187" cy="334" r="20"/><circle cx="257" cy="182" r="23"/><circle cx="385" cy="155" r="19"/><circle cx="429" cy="207" r="12"/></g>
+<g fill="none" stroke="#b6a17b"><circle cx="187" cy="334" r="11"/><circle cx="257" cy="182" r="13"/><circle cx="385" cy="155" r="10"/><circle cx="429" cy="207" r="6"/></g>
+<path d="M174 323c-23-17 7-79 57-115 12-9 24-7 33-6 50 2 77-22 115-25 21-2 28 15 38 26" fill="none" stroke="#e9a17c" opacity=".72" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M452 283v59" stroke="#e89d78" stroke-dasharray="3 6" opacity=".85"/><path d="m416 355 39-12 39 13-38 13Z" fill="#f1ad86" stroke="#f4bb9a"/><path d="M416 355v28l40 13v-27Z" fill="url(#cube)" stroke="#f4bb9a"/><path d="m456 369 38-13v27l-38 13Z" fill="#a65b43" stroke="#f4bb9a"/>
+<g fill="none" stroke="#9f9178"><path d="M252 151l-24-36h-54M438 196l34-39h53"/><path d="M173 114h5m344 42h6"/></g>
+<g fill="#c3b69f" font-family="monospace" font-size="11" letter-spacing="1.3"><text x="105" y="118">ELBOW</text><text x="469" y="146">GRIPPER</text></g>
+</svg>
